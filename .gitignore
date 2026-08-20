@@ -53,3 +53,4 @@ BUILD_SETUP_NEXT_STEPS.md
 # tooling control files (do not ship)
 .claude/
 CLAUDE.md
+_build_ctx.json
