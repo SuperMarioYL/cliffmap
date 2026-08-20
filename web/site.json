@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "name": "cliffmap",
+  "github": "https://github.com/SuperMarioYL/cliffmap",
+  "host": "cliffmap.lei6393.com",
+  "lang": { "primary": "en", "toggle": true },
+  "accent": ["#3D7CEC", "#4CAF7A", "#FF8C42"],
+  "hero": {
+    "eyebrow": { "zh": "国产模型 · 本地 · 一条命令", "en": "CN models · local · one command" },
+    "headline": {
+      "zh": "测出你的本地 agent\n到底在哪段上下文开始答不对",
+      "en": "Find exactly where your\nlocal agent stops getting it right"
+    },
+    "sub": {
+      "zh": "它在你已经跑着的本地 server 上，把一套带自动评分的编码题在递增的上下文长度上过一遍，告诉你 agent 的 tool-call 和代码改动到底在哪个 token 数开始挂掉。",
+      "en": "It runs a graded coding-task battery at growing context lengths against the local server you already run, and names the exact token count where your agent's tool-calls and code changes stop passing."
+    },
+    "command": "cliffmap probe --preset examples/deepseek-v4-flash.yaml --server http://localhost:8080 --lengths 8k,16k,32k,64k,96k,128k",
+    "cta": { "zh": "看 demo", "en": "Watch the demo" },
+    "ctaGithub": { "zh": "GitHub 源码", "en": "Source on GitHub" },
+    "scroll": { "zh": "往下看它替你测什么", "en": "See what it measures for you" }
+  },
+  "advantages": [
+    {
+      "title": { "zh": "一个数字，替代几周试错", "en": "One number, not weeks of guessing" },
+      "body": {
+        "zh": "你的本地模型标称的上下文很大，但 agent 早就悄悄答不对了——今天要找到那个崩点，只能靠试错手调窗口大小：跑项目、看 agent 悄悄劣化、往回调、再跑。cliffmap 把一套带评分的编码任务在递增的上下文长度上跑一遍，直接告诉你 tool-call 和代码改动在哪个 token 数开始挂掉：一个可证伪的数字，替代几周猜测。",
+        "en": "Your local model advertises a huge context, but your agent silently stops being right far sooner — and today the only way to find that point is trial and error: run a project, watch the agent quietly degrade, dial back, retry. cliffmap runs a graded coding battery at growing context lengths and tells you the exact token count where its tool-calls and code changes start failing — one falsifiable number instead of weeks of guesswork."
+      },
+      "chips": [
+        "› One number replaces weeks of tuning",
+        "› Tool-calls and code edits located separately",
+        "› Configurable cliff threshold"
+      ]
+    },
+    {
+      "title": { "zh": "画出整条曲线，而不只是一个点", "en": "The whole curve, not just a cliff point" },
+      "body": {
+        "zh": "你以为崩点是一道陡崖，其实可能是缓降——不测不知道。cliffmap 画出从短到长每一档上下文长度上的准确率，陡降还是缓降一目了然；悬崖点会自动标出来，但整条曲线始终在，你想看哪个长度都看得见。",
+        "en": "You might assume the cliff is a sharp drop — it could be a gradual fade, and without measuring you can't know. cliffmap plots the accuracy at every context length it probes, so you see whether your model breaks sharply or fades slowly; the cliff point is auto-detected, but the full curve is always there to read."
+      },
+      "chips": [
+        "› Full accuracy curve at every length",
+        "› Cliff point auto-detected",
+        "› Sharp break or slow fade, you see it"
+      ]
+    },
+    {
+      "title": { "zh": "没有 GPU，现在就能看到结果", "en": "No GPU? See the result now" },
+      "body": {
+        "zh": "你想先看看 cliffmap 到底产出什么，再决定要不要动用自己的 GPU。仓库里就带了一份预烤好的探测结果——一条命令在终端里渲染出悬崖曲线和标题，不需要模型、不需要显卡，CI 里也能跑。看好之后，指向你自己的 server 跑真实探测就行。",
+        "en": "You want to see what cliffmap actually produces before committing your GPU. A pre-baked probe result ships in the repo — one command renders the cliff curve and headline in your terminal, no model, no GPU, even runs in CI. Once you like it, point it at your own server for the real run."
+      },
+      "chips": [
+        "› Pre-baked result renders out of the box",
+        "› No model, no GPU needed",
+        "› Runs in CI"
+      ]
+    },
+    {
+      "title": { "zh": "为本地国产模型开发者而做", "en": "Built for the local CN-model crowd" },
+      "body": {
+        "zh": "在消费级显卡上跑国产模型做 agentic 编码的开发者，都撞同一堵墙：标称上下文是可用上限的 5 到 50 倍。cliffmap 的预设覆盖你实际在跑的那几个模型族，开放权重、消费级显卡即可跑；MIT、免费、没有付费墙——是你会引用而不是自己重写一遍的那一层。",
+        "en": "Devs running CN models for agentic coding on consumer GPUs hit the same wall: the advertised context is 5 to 50 times the usable max. cliffmap ships presets for the model families you actually run, is open-weight and runs on consumer GPUs, and is MIT, free, with no paywall — the layer you cite rather than re-implement."
+      },
+      "chips": [
+        "› Presets for the families you run",
+        "› Open-weight, runs on consumer GPUs",
+        "› MIT, free, no paywall"
+      ]
+    }
+  ],
+  "scene": { "kind": "hub-nodes", "nodes": ["DeepSeek", "Qwen", "GLM"] },
+  "cta": {
+    "headline": { "zh": "一条命令，测出你的模型在哪崩", "en": "One command finds where your model breaks" },
+    "sub": { "zh": "开源、MIT、无付费墙。测出悬崖这件事，永不设墙。", "en": "Open source, MIT, no paywall. Finding the cliff is never gated." },
+    "button": { "zh": "在 GitHub 上开始", "en": "Get started on GitHub" }
+  },
+  "footer": { "tag": { "zh": "一条命令测出本地 agent 上下文在哪崩的分析器", "en": "The one-command profiler that finds where your local agent's context actually cliffs" } }
+}
