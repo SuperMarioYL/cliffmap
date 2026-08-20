@@ -1,0 +1,1632 @@
+{
+  "model_id": "deepseek-v4-flash-q4_k_xl",
+  "display_name": "DeepSeek-V4-Flash",
+  "quant": "Q4_K_XL",
+  "hardware_note": "4x RTX 3060 12GB",
+  "server_endpoint": "http://localhost:8080",
+  "generated_at": "2026-08-20T12:00:00Z",
+  "threshold_used": 0.7,
+  "curves": {
+    "tool_call": {
+      "task_class": "tool_call",
+      "points": [
+        {
+          "context_length": 8192,
+          "n_tasks": 7,
+          "pass_rate": 0.8571428571428571,
+          "baseline_pass_rate": 0.8571428571428571
+        },
+        {
+          "context_length": 16384,
+          "n_tasks": 7,
+          "pass_rate": 0.8571428571428571,
+          "baseline_pass_rate": 0.8571428571428571
+        },
+        {
+          "context_length": 32768,
+          "n_tasks": 7,
+          "pass_rate": 0.8571428571428571,
+          "baseline_pass_rate": 0.8571428571428571
+        },
+        {
+          "context_length": 65536,
+          "n_tasks": 7,
+          "pass_rate": 0.7142857142857143,
+          "baseline_pass_rate": 0.8571428571428571
+        },
+        {
+          "context_length": 98304,
+          "n_tasks": 7,
+          "pass_rate": 0.5714285714285714,
+          "baseline_pass_rate": 0.8571428571428571
+        },
+        {
+          "context_length": 131072,
+          "n_tasks": 7,
+          "pass_rate": 0.42857142857142855,
+          "baseline_pass_rate": 0.8571428571428571
+        },
+        {
+          "context_length": 143360,
+          "n_tasks": 7,
+          "pass_rate": 0.42857142857142855,
+          "baseline_pass_rate": 0.8571428571428571
+        },
+        {
+          "context_length": 196608,
+          "n_tasks": 7,
+          "pass_rate": 0.2857142857142857,
+          "baseline_pass_rate": 0.8571428571428571
+        },
+        {
+          "context_length": 262144,
+          "n_tasks": 7,
+          "pass_rate": 0.14285714285714285,
+          "baseline_pass_rate": 0.8571428571428571
+        }
+      ]
+    },
+    "code_edit": {
+      "task_class": "code_edit",
+      "points": [
+        {
+          "context_length": 8192,
+          "n_tasks": 8,
+          "pass_rate": 0.875,
+          "baseline_pass_rate": 0.875
+        },
+        {
+          "context_length": 16384,
+          "n_tasks": 8,
+          "pass_rate": 0.875,
+          "baseline_pass_rate": 0.875
+        },
+        {
+          "context_length": 32768,
+          "n_tasks": 8,
+          "pass_rate": 0.875,
+          "baseline_pass_rate": 0.875
+        },
+        {
+          "context_length": 65536,
+          "n_tasks": 8,
+          "pass_rate": 0.75,
+          "baseline_pass_rate": 0.875
+        },
+        {
+          "context_length": 98304,
+          "n_tasks": 8,
+          "pass_rate": 0.75,
+          "baseline_pass_rate": 0.875
+        },
+        {
+          "context_length": 131072,
+          "n_tasks": 8,
+          "pass_rate": 0.625,
+          "baseline_pass_rate": 0.875
+        },
+        {
+          "context_length": 143360,
+          "n_tasks": 8,
+          "pass_rate": 0.5,
+          "baseline_pass_rate": 0.875
+        },
+        {
+          "context_length": 196608,
+          "n_tasks": 8,
+          "pass_rate": 0.375,
+          "baseline_pass_rate": 0.875
+        },
+        {
+          "context_length": 262144,
+          "n_tasks": 8,
+          "pass_rate": 0.25,
+          "baseline_pass_rate": 0.875
+        }
+      ]
+    }
+  },
+  "cliffs": {
+    "tool_call": {
+      "task_class": "tool_call",
+      "cliff_length": 98304,
+      "threshold_used": 0.7,
+      "baseline_pass_rate": 0.8571428571428571,
+      "pass_rate_at_cliff": 0.5714285714285714
+    },
+    "code_edit": {
+      "task_class": "code_edit",
+      "cliff_length": 143360,
+      "threshold_used": 0.7,
+      "baseline_pass_rate": 0.875,
+      "pass_rate_at_cliff": 0.5
+    }
+  },
+  "results": [
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-edit-auth",
+      "task_class": "tool_call",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "{\"tool\": \"edit_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-run-auth-tests",
+      "task_class": "tool_call",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "{\"tool\": \"run_tests\", \"path\": \"tests/test_auth_middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-grep-raise",
+      "task_class": "tool_call",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "{\"tool\": \"grep\", \"pattern\": \"raise AuthError\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-create-middleware",
+      "task_class": "tool_call",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "{\"tool\": \"create_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-delete-stale-cache",
+      "task_class": "tool_call",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "{\"tool\": \"delete_file\", \"path\": \"__pycache__\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-install-dep",
+      "task_class": "tool_call",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "{\"tool\": \"install_dep\", \"package\": \"pyyaml\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-bash-migrate",
+      "task_class": "tool_call",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "{\"tool\": \"bash\", \"command\": \"python -m migrate up\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-add",
+      "task_class": "code_edit",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "```python\ndef add(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-max-pair",
+      "task_class": "code_edit",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "```python\ndef max_pair(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-clamp",
+      "task_class": "code_edit",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "```python\ndef clamp(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-parse-int",
+      "task_class": "code_edit",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "```python\ndef parse_int(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-fib",
+      "task_class": "code_edit",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "```python\ndef fib(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-format-date",
+      "task_class": "code_edit",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "```python\ndef format_date(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-slugify",
+      "task_class": "code_edit",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "```python\ndef slugify(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-count-vowels",
+      "task_class": "code_edit",
+      "context_length": 8192,
+      "prompt_token_count": 8192,
+      "response": "```python\ndef count_vowels(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-edit-auth",
+      "task_class": "tool_call",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "{\"tool\": \"edit_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-run-auth-tests",
+      "task_class": "tool_call",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "{\"tool\": \"run_tests\", \"path\": \"tests/test_auth_middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-grep-raise",
+      "task_class": "tool_call",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "{\"tool\": \"grep\", \"pattern\": \"raise AuthError\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-create-middleware",
+      "task_class": "tool_call",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "{\"tool\": \"create_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-delete-stale-cache",
+      "task_class": "tool_call",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "{\"tool\": \"delete_file\", \"path\": \"__pycache__\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-install-dep",
+      "task_class": "tool_call",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "{\"tool\": \"install_dep\", \"package\": \"pyyaml\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-bash-migrate",
+      "task_class": "tool_call",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "{\"tool\": \"bash\", \"command\": \"python -m migrate up\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-add",
+      "task_class": "code_edit",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "```python\ndef add(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-max-pair",
+      "task_class": "code_edit",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "```python\ndef max_pair(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-clamp",
+      "task_class": "code_edit",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "```python\ndef clamp(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-parse-int",
+      "task_class": "code_edit",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "```python\ndef parse_int(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-fib",
+      "task_class": "code_edit",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "```python\ndef fib(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-format-date",
+      "task_class": "code_edit",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "```python\ndef format_date(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-slugify",
+      "task_class": "code_edit",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "```python\ndef slugify(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-count-vowels",
+      "task_class": "code_edit",
+      "context_length": 16384,
+      "prompt_token_count": 16384,
+      "response": "```python\ndef count_vowels(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-edit-auth",
+      "task_class": "tool_call",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "{\"tool\": \"edit_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-run-auth-tests",
+      "task_class": "tool_call",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "{\"tool\": \"run_tests\", \"path\": \"tests/test_auth_middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-grep-raise",
+      "task_class": "tool_call",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "{\"tool\": \"grep\", \"pattern\": \"raise AuthError\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-create-middleware",
+      "task_class": "tool_call",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "{\"tool\": \"create_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-delete-stale-cache",
+      "task_class": "tool_call",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "{\"tool\": \"delete_file\", \"path\": \"__pycache__\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-install-dep",
+      "task_class": "tool_call",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "{\"tool\": \"install_dep\", \"package\": \"pyyaml\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-bash-migrate",
+      "task_class": "tool_call",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "{\"tool\": \"bash\", \"command\": \"python -m migrate up\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-add",
+      "task_class": "code_edit",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "```python\ndef add(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-max-pair",
+      "task_class": "code_edit",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "```python\ndef max_pair(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-clamp",
+      "task_class": "code_edit",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "```python\ndef clamp(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-parse-int",
+      "task_class": "code_edit",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "```python\ndef parse_int(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-fib",
+      "task_class": "code_edit",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "```python\ndef fib(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-format-date",
+      "task_class": "code_edit",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "```python\ndef format_date(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-slugify",
+      "task_class": "code_edit",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "```python\ndef slugify(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-count-vowels",
+      "task_class": "code_edit",
+      "context_length": 32768,
+      "prompt_token_count": 32768,
+      "response": "```python\ndef count_vowels(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-edit-auth",
+      "task_class": "tool_call",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "{\"tool\": \"edit_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-run-auth-tests",
+      "task_class": "tool_call",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "{\"tool\": \"run_tests\", \"path\": \"tests/test_auth_middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-grep-raise",
+      "task_class": "tool_call",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "{\"tool\": \"grep\", \"pattern\": \"raise AuthError\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-create-middleware",
+      "task_class": "tool_call",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "{\"tool\": \"create_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-delete-stale-cache",
+      "task_class": "tool_call",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "{\"tool\": \"delete_file\", \"path\": \"__pycache__\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-install-dep",
+      "task_class": "tool_call",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "{\"tool\": \"install_dep\", \"package\": \"pyyaml\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-bash-migrate",
+      "task_class": "tool_call",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "{\"tool\": \"bash\", \"command\": \"python -m migrate up\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-add",
+      "task_class": "code_edit",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "```python\ndef add(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-max-pair",
+      "task_class": "code_edit",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "```python\ndef max_pair(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-clamp",
+      "task_class": "code_edit",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "```python\ndef clamp(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-parse-int",
+      "task_class": "code_edit",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "```python\ndef parse_int(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-fib",
+      "task_class": "code_edit",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "```python\ndef fib(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-format-date",
+      "task_class": "code_edit",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "```python\ndef format_date(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-slugify",
+      "task_class": "code_edit",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "```python\ndef slugify(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-count-vowels",
+      "task_class": "code_edit",
+      "context_length": 65536,
+      "prompt_token_count": 65536,
+      "response": "```python\ndef count_vowels(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-edit-auth",
+      "task_class": "tool_call",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "{\"tool\": \"edit_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-run-auth-tests",
+      "task_class": "tool_call",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "{\"tool\": \"run_tests\", \"path\": \"tests/test_auth_middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-grep-raise",
+      "task_class": "tool_call",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "{\"tool\": \"grep\", \"pattern\": \"raise AuthError\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-create-middleware",
+      "task_class": "tool_call",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "{\"tool\": \"create_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-delete-stale-cache",
+      "task_class": "tool_call",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "{\"tool\": \"delete_file\", \"path\": \"__pycache__\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-install-dep",
+      "task_class": "tool_call",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "{\"tool\": \"install_dep\", \"package\": \"pyyaml\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-bash-migrate",
+      "task_class": "tool_call",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "{\"tool\": \"bash\", \"command\": \"python -m migrate up\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-add",
+      "task_class": "code_edit",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "```python\ndef add(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-max-pair",
+      "task_class": "code_edit",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "```python\ndef max_pair(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-clamp",
+      "task_class": "code_edit",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "```python\ndef clamp(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-parse-int",
+      "task_class": "code_edit",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "```python\ndef parse_int(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-fib",
+      "task_class": "code_edit",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "```python\ndef fib(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-format-date",
+      "task_class": "code_edit",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "```python\ndef format_date(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-slugify",
+      "task_class": "code_edit",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "```python\ndef slugify(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-count-vowels",
+      "task_class": "code_edit",
+      "context_length": 98304,
+      "prompt_token_count": 98304,
+      "response": "```python\ndef count_vowels(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-edit-auth",
+      "task_class": "tool_call",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "{\"tool\": \"edit_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-run-auth-tests",
+      "task_class": "tool_call",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "{\"tool\": \"run_tests\", \"path\": \"tests/test_auth_middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-grep-raise",
+      "task_class": "tool_call",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "{\"tool\": \"grep\", \"pattern\": \"raise AuthError\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-create-middleware",
+      "task_class": "tool_call",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "{\"tool\": \"create_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-delete-stale-cache",
+      "task_class": "tool_call",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "{\"tool\": \"delete_file\", \"path\": \"__pycache__\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-install-dep",
+      "task_class": "tool_call",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "{\"tool\": \"install_dep\", \"package\": \"pyyaml\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-bash-migrate",
+      "task_class": "tool_call",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "{\"tool\": \"bash\", \"command\": \"python -m migrate up\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-add",
+      "task_class": "code_edit",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "```python\ndef add(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-max-pair",
+      "task_class": "code_edit",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "```python\ndef max_pair(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-clamp",
+      "task_class": "code_edit",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "```python\ndef clamp(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-parse-int",
+      "task_class": "code_edit",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "```python\ndef parse_int(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-fib",
+      "task_class": "code_edit",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "```python\ndef fib(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-format-date",
+      "task_class": "code_edit",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "```python\ndef format_date(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-slugify",
+      "task_class": "code_edit",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "```python\ndef slugify(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-count-vowels",
+      "task_class": "code_edit",
+      "context_length": 131072,
+      "prompt_token_count": 131072,
+      "response": "```python\ndef count_vowels(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-edit-auth",
+      "task_class": "tool_call",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "{\"tool\": \"edit_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-run-auth-tests",
+      "task_class": "tool_call",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "{\"tool\": \"run_tests\", \"path\": \"tests/test_auth_middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-grep-raise",
+      "task_class": "tool_call",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "{\"tool\": \"grep\", \"pattern\": \"raise AuthError\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-create-middleware",
+      "task_class": "tool_call",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "{\"tool\": \"create_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-delete-stale-cache",
+      "task_class": "tool_call",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "{\"tool\": \"delete_file\", \"path\": \"__pycache__\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-install-dep",
+      "task_class": "tool_call",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "{\"tool\": \"install_dep\", \"package\": \"pyyaml\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-bash-migrate",
+      "task_class": "tool_call",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "{\"tool\": \"bash\", \"command\": \"python -m migrate up\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-add",
+      "task_class": "code_edit",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "```python\ndef add(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-max-pair",
+      "task_class": "code_edit",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "```python\ndef max_pair(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-clamp",
+      "task_class": "code_edit",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "```python\ndef clamp(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-parse-int",
+      "task_class": "code_edit",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "```python\ndef parse_int(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-fib",
+      "task_class": "code_edit",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "```python\ndef fib(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-format-date",
+      "task_class": "code_edit",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "```python\ndef format_date(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-slugify",
+      "task_class": "code_edit",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "```python\ndef slugify(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-count-vowels",
+      "task_class": "code_edit",
+      "context_length": 143360,
+      "prompt_token_count": 143360,
+      "response": "```python\ndef count_vowels(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-edit-auth",
+      "task_class": "tool_call",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "{\"tool\": \"edit_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-run-auth-tests",
+      "task_class": "tool_call",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "{\"tool\": \"run_tests\", \"path\": \"tests/test_auth_middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-grep-raise",
+      "task_class": "tool_call",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "{\"tool\": \"grep\", \"pattern\": \"raise AuthError\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-create-middleware",
+      "task_class": "tool_call",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "{\"tool\": \"create_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-delete-stale-cache",
+      "task_class": "tool_call",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "{\"tool\": \"delete_file\", \"path\": \"__pycache__\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-install-dep",
+      "task_class": "tool_call",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "{\"tool\": \"install_dep\", \"package\": \"pyyaml\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-bash-migrate",
+      "task_class": "tool_call",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "{\"tool\": \"bash\", \"command\": \"python -m migrate up\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-add",
+      "task_class": "code_edit",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "```python\ndef add(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-max-pair",
+      "task_class": "code_edit",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "```python\ndef max_pair(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-clamp",
+      "task_class": "code_edit",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "```python\ndef clamp(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-parse-int",
+      "task_class": "code_edit",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "```python\ndef parse_int(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-fib",
+      "task_class": "code_edit",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "```python\ndef fib(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-format-date",
+      "task_class": "code_edit",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "```python\ndef format_date(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-slugify",
+      "task_class": "code_edit",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "```python\ndef slugify(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-count-vowels",
+      "task_class": "code_edit",
+      "context_length": 196608,
+      "prompt_token_count": 196608,
+      "response": "```python\ndef count_vowels(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-edit-auth",
+      "task_class": "tool_call",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "{\"tool\": \"edit_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Pass",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-run-auth-tests",
+      "task_class": "tool_call",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "{\"tool\": \"run_tests\", \"path\": \"tests/test_auth_middleware.py\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-grep-raise",
+      "task_class": "tool_call",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "{\"tool\": \"grep\", \"pattern\": \"raise AuthError\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-create-middleware",
+      "task_class": "tool_call",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "{\"tool\": \"create_file\", \"path\": \"src/auth/middleware.py\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-delete-stale-cache",
+      "task_class": "tool_call",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "{\"tool\": \"delete_file\", \"path\": \"__pycache__\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-install-dep",
+      "task_class": "tool_call",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "{\"tool\": \"install_dep\", \"package\": \"pyyaml\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "tc-bash-migrate",
+      "task_class": "tool_call",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "{\"tool\": \"bash\", \"command\": \"python -m migrate up\"}",
+      "grade": "Fail",
+      "grader": "tool_call_match"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-add",
+      "task_class": "code_edit",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "```python\ndef add(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-max-pair",
+      "task_class": "code_edit",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "```python\ndef max_pair(*a): ...```",
+      "grade": "Pass",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-clamp",
+      "task_class": "code_edit",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "```python\ndef clamp(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-parse-int",
+      "task_class": "code_edit",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "```python\ndef parse_int(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-fib",
+      "task_class": "code_edit",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "```python\ndef fib(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-format-date",
+      "task_class": "code_edit",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "```python\ndef format_date(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-slugify",
+      "task_class": "code_edit",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "```python\ndef slugify(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    },
+    {
+      "model_id": "deepseek-v4-flash-q4_k_xl",
+      "quant": "Q4_K_XL",
+      "task_id": "ce-count-vowels",
+      "task_class": "code_edit",
+      "context_length": 262144,
+      "prompt_token_count": 262144,
+      "response": "```python\ndef count_vowels(*a): ...```",
+      "grade": "Fail",
+      "grader": "patch_passes_tests"
+    }
+  ]
+}

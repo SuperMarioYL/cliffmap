@@ -1,0 +1,14 @@
+# cliffmap preset — DeepSeek-V4-Flash Q4_K_XL on 4x RTX 3060 12GB
+# Start the server:  llama-server -m DeepSeek-V4-Flash-Q4_K_XL.gguf --port 8080 -c 262144
+# Then run:          cliffmap probe --preset examples/deepseek-v4-flash.yaml --server http://localhost:8080 --lengths 8k,16k,32k,64k,96k,128k,140k,192k,256k
+
+model_id: deepseek-v4-flash-q4_k_xl
+display_name: DeepSeek-V4-Flash
+quant: Q4_K_XL
+hardware_note: 4x RTX 3060 12GB
+server: http://localhost:8080
+lengths: [8k, 16k, 32k, 64k, 96k, 128k, 140k, 192k, 256k]
+threshold: 0.70      # cliff = first length where pass_rate < 0.70 * (8k baseline)
+max_tokens: 512
+temperature: 0.0
+# task_ids: [tc-edit-auth, ce-add]   # uncomment to probe a subset of the battery
