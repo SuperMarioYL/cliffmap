@@ -1,80 +1,215 @@
 {
-  "schema": 1,
+  "schema": 3,
   "name": "cliffmap",
   "github": "https://github.com/SuperMarioYL/cliffmap",
   "host": "cliffmap.lei6393.com",
-  "lang": { "primary": "en", "toggle": true },
-  "accent": ["#3D7CEC", "#4CAF7A", "#FF8C42"],
+  "palette": "auto",
+  "lang": {
+    "primary": "en",
+    "toggle": true
+  },
+  "meta": {
+    "visual_style": "neon-particle",
+    "demo_source": "docs/demo-results.json"
+  },
   "hero": {
-    "eyebrow": { "zh": "国产模型 · 本地 · 一条命令", "en": "CN models · local · one command" },
     "headline": {
-      "zh": "测出你的本地 agent\n到底在哪段上下文开始答不对",
-      "en": "Find exactly where your\nlocal agent stops getting it right"
+      "en": "Find the context lengths worth testing more closely.",
+      "zh": "找出值得进一步验证的上下文长度。"
     },
     "sub": {
-      "zh": "它在你已经跑着的本地 server 上，把一套带自动评分的编码题在递增的上下文长度上过一遍，告诉你 agent 的 tool-call 和代码改动到底在哪个 token 数开始挂掉。",
-      "en": "It runs a graded coding-task battery at growing context lengths against the local server you already run, and names the exact token count where your agent's tool-calls and code changes stop passing."
+      "en": "cliffmap repeats a coding-task battery across target context lengths and turns graded responses into separate tool-call and code-edit curves.",
+      "zh": "cliffmap 在不同目标上下文长度重复编码任务集，将评分结果分别汇总为工具调用与代码编辑曲线。"
     },
-    "command": "cliffmap probe --preset examples/deepseek-v4-flash.yaml --server http://localhost:8080 --lengths 8k,16k,32k,64k,96k,128k",
-    "cta": { "zh": "看 demo", "en": "Watch the demo" },
-    "ctaGithub": { "zh": "GitHub 源码", "en": "Source on GitHub" },
-    "scroll": { "zh": "往下看它替你测什么", "en": "See what it measures for you" }
+    "href": "#quickstart"
   },
   "advantages": [
     {
-      "title": { "zh": "一个数字，替代几周试错", "en": "One number, not weeks of guessing" },
-      "body": {
-        "zh": "你的本地模型标称的上下文很大，但 agent 早就悄悄答不对了——今天要找到那个崩点，只能靠试错手调窗口大小：跑项目、看 agent 悄悄劣化、往回调、再跑。cliffmap 把一套带评分的编码任务在递增的上下文长度上跑一遍，直接告诉你 tool-call 和代码改动在哪个 token 数开始挂掉：一个可证伪的数字，替代几周猜测。",
-        "en": "Your local model advertises a huge context, but your agent silently stops being right far sooner — and today the only way to find that point is trial and error: run a project, watch the agent quietly degrade, dial back, retry. cliffmap runs a graded coding battery at growing context lengths and tells you the exact token count where its tool-calls and code changes start failing — one falsifiable number instead of weeks of guesswork."
+      "title": {
+        "en": "Keep task classes separate",
+        "zh": "分别看任务类别"
       },
-      "chips": [
-        "› One number replaces weeks of tuning",
-        "› Tool-calls and code edits located separately",
-        "› Configurable cliff threshold"
-      ]
+      "body": {
+        "en": "Tool-call and code-edit curves remain distinct.",
+        "zh": "工具调用与代码编辑曲线分别保留。"
+      }
     },
     {
-      "title": { "zh": "画出整条曲线，而不只是一个点", "en": "The whole curve, not just a cliff point" },
-      "body": {
-        "zh": "你以为崩点是一道陡崖，其实可能是缓降——不测不知道。cliffmap 画出从短到长每一档上下文长度上的准确率，陡降还是缓降一目了然；悬崖点会自动标出来，但整条曲线始终在，你想看哪个长度都看得见。",
-        "en": "You might assume the cliff is a sharp drop — it could be a gradual fade, and without measuring you can't know. cliffmap plots the accuracy at every context length it probes, so you see whether your model breaks sharply or fades slowly; the cliff point is auto-detected, but the full curve is always there to read."
+      "title": {
+        "en": "Revisit a threshold",
+        "zh": "调整阈值"
       },
-      "chips": [
-        "› Full accuracy curve at every length",
-        "› Cliff point auto-detected",
-        "› Sharp break or slow fade, you see it"
-      ]
+      "body": {
+        "en": "Saved curves can be reported again without inference.",
+        "zh": "保存的曲线无需推理即可重新生成报告。"
+      }
     },
     {
-      "title": { "zh": "没有 GPU，现在就能看到结果", "en": "No GPU? See the result now" },
-      "body": {
-        "zh": "你想先看看 cliffmap 到底产出什么，再决定要不要动用自己的 GPU。仓库里就带了一份预烤好的探测结果——一条命令在终端里渲染出悬崖曲线和标题，不需要模型、不需要显卡，CI 里也能跑。看好之后，指向你自己的 server 跑真实探测就行。",
-        "en": "You want to see what cliffmap actually produces before committing your GPU. A pre-baked probe result ships in the repo — one command renders the cliff curve and headline in your terminal, no model, no GPU, even runs in CI. Once you like it, point it at your own server for the real run."
+      "title": {
+        "en": "Keep raw responses",
+        "zh": "保留原始响应"
       },
-      "chips": [
-        "› Pre-baked result renders out of the box",
-        "› No model, no GPU needed",
-        "› Runs in CI"
-      ]
-    },
-    {
-      "title": { "zh": "为本地国产模型开发者而做", "en": "Built for the local CN-model crowd" },
       "body": {
-        "zh": "在消费级显卡上跑国产模型做 agentic 编码的开发者，都撞同一堵墙：标称上下文是可用上限的 5 到 50 倍。cliffmap 的预设覆盖你实际在跑的那几个模型族，开放权重、消费级显卡即可跑；MIT、免费、没有付费墙——是你会引用而不是自己重写一遍的那一层。",
-        "en": "Devs running CN models for agentic coding on consumer GPUs hit the same wall: the advertised context is 5 to 50 times the usable max. cliffmap ships presets for the model families you actually run, is open-weight and runs on consumer GPUs, and is MIT, free, with no paywall — the layer you cite rather than re-implement."
-      },
-      "chips": [
-        "› Presets for the families you run",
-        "› Open-weight, runs on consumer GPUs",
-        "› MIT, free, no paywall"
-      ]
+        "en": "Probe JSON includes task, grade and prompt counts.",
+        "zh": "probe JSON 保留任务、评分与 prompt 计数。"
+      }
     }
   ],
-  "scene": { "kind": "hub-nodes", "nodes": ["DeepSeek", "Qwen", "GLM"] },
-  "cta": {
-    "headline": { "zh": "一条命令，测出你的模型在哪崩", "en": "One command finds where your model breaks" },
-    "sub": { "zh": "开源、MIT、无付费墙。测出悬崖这件事，永不设墙。", "en": "Open source, MIT, no paywall. Finding the cliff is never gated." },
-    "button": { "zh": "在 GitHub 上开始", "en": "Get started on GitHub" }
+  "demo": {
+    "title": {
+      "en": "Run it on a complete example",
+      "zh": "运行完整示例"
+    },
+    "note": {
+      "en": "Python 3.12+; the demo grades a complete handwritten response and renders the existing fixture curve.",
+      "zh": "需要 Python 3.12+；示例评分完整手写响应，并渲染已有 fixture 曲线。"
+    },
+    "source": "https://github.com/SuperMarioYL/cliffmap/blob/main/docs/demo-results.json",
+    "steps": [
+      {
+        "label": "Recorded run",
+        "body": "Offline grading of a handwritten addition function and report rendering from bundled illustrative curve data; no model or GPU is measured.",
+        "command": "python3 examples/presentation_demo.py",
+        "output": "ce-add\tpatch_passes_tests\tPass\n╭────────────────────────────── cliffmap report ───────────────────────────────╮\n│ DeepSeek-V4-Flash Q4_K_XL  |  4x RTX 3060 12GB                               │\n╰──────────────────────────────────────────────────────────────────────────────╯\n  tool call  (baseline 0.857, threshold 70% -> cutoff 0.600)  \n┏━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓\n┃ length ┃    pass@1 ┃ bar                      ┃ status     ┃\n┡━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩\n│    ~8k │ 0.857 (7) │ █████████████████████░░░ │ ✓ baseline │\n│   ~16k │ 0.857 (7) │ █████████████████████░░░ │ ✓ baseline │\n│   ~32k │ 0.857 (7) │ █████████████████████░░░ │ ✓ baseline │\n│   ~64k │ 0.714 (7) │ █████████████████░░░░░░░ │ ok         │\n│   ~96k │ 0.571 (7) │ ██████████████░░░░░░░░░░ │ ✗ CLIFF    │\n│  ~128k │ 0.429 (7) │ ██████████░░░░░░░░░░░░░░ │ ✗ below    │\n│  ~140k │ 0.429 (7) │ ██████████░░░░░░░░░░░░░░ │ ✗ below    │\n│  ~192k │ 0.286 (7) │ ███████░░░░░░░░░░░░░░░░░ │ ✗ below    │\n│  ~256k │ 0.143 (7) │ ███░░░░░░░░░░░░░░░░░░░░░ │ ✗ below    │\n└────────┴───────────┴──────────────────────────┴────────────┘\n\n  code edit  (baseline 0.875, threshold 70% -> cutoff 0.612)  \n┏━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓\n┃ length ┃    pass@1 ┃ bar                      ┃ status     ┃\n┡━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩\n│    ~8k │ 0.875 (8) │ █████████████████████░░░ │ ✓ baseline │\n│   ~16k │ 0.875 (8) │ █████████████████████░░░ │ ✓ baseline │\n│   ~32k │ 0.875 (8) │ █████████████████████░░░ │ ✓ baseline │\n│   ~64k │ 0.750 (8) │ ██████████████████░░░░░░ │ ok         │\n│   ~96k │ 0.750 (8) │ ██████████████████░░░░░░ │ ok         │\n│  ~128k │ 0.625 (8) │ ███████████████░░░░░░░░░ │ ok         │\n│  ~140k │ 0.500 (8) │ ████████████░░░░░░░░░░░░ │ ✗ CLIFF    │\n│  ~192k │ 0.375 (8) │ █████████░░░░░░░░░░░░░░░ │ ✗ below    │\n│  ~256k │ 0.250 (8) │ ██████░░░░░░░░░░░░░░░░░░ │ ✗ below    │\n└────────┴───────────┴──────────────────────────┴────────────┘\n\n╭─────────────────────────────────── cliff ────────────────────────────────────╮\n│ DeepSeek-V4-Flash Q4_K_XL: tool-call cliff at ~96k; code-edit cliff at ~140k │\n╰──────────────────────────────────────────────────────────────────────────────╯\nDeepSeek-V4-Flash Q4_K_XL: tool-call cliff at ~96k; code-edit cliff at ~140k",
+        "image": "/assets/presentation/demo-0-light.svg",
+        "imageDark": "/assets/presentation/demo-0-dark.svg"
+      }
+    ]
   },
-  "footer": { "tag": { "zh": "一条命令测出本地 agent 上下文在哪崩的分析器", "en": "The one-command profiler that finds where your local agent's context actually cliffs" } }
+  "quickstart": {
+    "title": {
+      "en": "Try it locally",
+      "zh": "本地上手"
+    },
+    "body": {
+      "en": "Python 3.12+; the demo grades a complete handwritten response and renders the existing fixture curve.",
+      "zh": "需要 Python 3.12+；示例评分完整手写响应，并渲染已有 fixture 曲线。"
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Install from source",
+          "zh": "从源码安装"
+        },
+        "code": "git clone https://github.com/SuperMarioYL/cliffmap.git\ncd cliffmap\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -e ."
+      },
+      {
+        "title": {
+          "en": "Run the included example",
+          "zh": "运行随仓示例"
+        },
+        "code": "python3 examples/presentation_demo.py"
+      }
+    ]
+  },
+  "limitations": [
+    {
+      "en": "Bundled curves are illustrative data, not a verified benchmark of the named model or hardware.",
+      "zh": "随仓曲线属于示例数据，不是对其中模型或硬件的已验证基准。"
+    },
+    {
+      "en": "Padding counts words as approximate tokens. The cliff is a sampled threshold crossing, not an exact universal context limit; the baseline is the smallest sampled length.",
+      "zh": "填充以词数近似 token。cliff 是采样点的阈值越界，不是精确通用上限；基线取最短采样长度。"
+    },
+    {
+      "en": "Code-edit grading executes supplied Python in-process and is not a security sandbox. Review responses or run in an isolated environment. Server errors are graded as failures and must be inspected before attributing a drop to model quality.",
+      "zh": "代码编辑评分会在进程内执行提供的 Python，不是安全沙箱；应检查响应或在隔离环境运行。服务错误也会被判为失败，归因到模型质量前须检查。"
+    }
+  ],
+  "scene": {
+    "kind": "neon-graph",
+    "fallback": "/assets/presentation/scene-dark.svg",
+    "fallbackLight": "/assets/presentation/scene-light.svg"
+  },
+  "story": {
+    "intro": {
+      "title": {
+        "en": "A concrete task",
+        "zh": "从实际任务出发"
+      },
+      "body": {
+        "en": "A configured context limit says little about task success. Holding tasks constant while adding distractor text helps expose where results change, and saved JSON lets you revisit the threshold without another inference run.",
+        "zh": "配置中的上下文上限无法说明任务成功率。保持任务不变、增加干扰文本，可以观察结果如何变化；保存 JSON 后无需再次推理即可调整阈值。"
+      }
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Follow the operation",
+          "zh": "处理过程"
+        },
+        "body": {
+          "en": "The preset selects tasks and lengths. A word-count padder builds each prompt; the OpenAI-compatible client requests a response, task graders assign Pass or Fail, and metrics aggregate rates at each sampled length. The first rate below threshold times the smallest-length baseline is reported as the cliff.",
+          "zh": "预设选择任务和长度；按词数估算的填充器构造 prompt，OpenAI 兼容客户端请求响应，任务评分器判定 Pass 或 Fail。metrics 按采样长度汇总通过率，把首个低于阈值乘以最短长度基线的点报告为 cliff。"
+        },
+        "image": {
+          "light": "/assets/presentation/process-light.svg",
+          "dark": "/assets/presentation/process-dark.svg",
+          "alt": {
+            "en": "Follow the operation",
+            "zh": "处理过程"
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Inside cliffmap",
+          "zh": "cliffmap 的内部流程"
+        },
+        "body": {
+          "en": "The preset selects tasks and lengths. A word-count padder builds each prompt; the OpenAI-compatible client requests a response, task graders assign Pass or Fail, and metrics aggregate rates at each sampled length. The first rate below threshold times the smallest-length baseline is reported as the cliff.",
+          "zh": "预设选择任务和长度；按词数估算的填充器构造 prompt，OpenAI 兼容客户端请求响应，任务评分器判定 Pass 或 Fail。metrics 按采样长度汇总通过率，把首个低于阈值乘以最短长度基线的点报告为 cliff。"
+        },
+        "image": {
+          "light": "/assets/presentation/architecture-light.svg",
+          "dark": "/assets/presentation/architecture-dark.svg",
+          "alt": {
+            "en": "Inside cliffmap",
+            "zh": "cliffmap 的内部流程"
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Connect the pieces",
+          "zh": "输入与输出"
+        },
+        "body": {
+          "en": "Choose the input and output route that matches your workflow. The local example below exercises the stated subset.",
+          "zh": "根据工作流选择输入与输出路径。本文本地示例验证其中明确说明的子流程。"
+        },
+        "image": {
+          "light": "/assets/presentation/integrations-light.svg",
+          "dark": "/assets/presentation/integrations-dark.svg",
+          "alt": {
+            "en": "Connect the pieces",
+            "zh": "输入与输出"
+          }
+        }
+      }
+    ],
+    "details": [
+      {
+        "title": {
+          "en": "Configuration",
+          "zh": "配置"
+        },
+        "body": {
+          "en": "The preset owns model_id, display_name, quant, hardware_note, server, lengths, threshold, max_tokens, temperature and optional task_ids. Default threshold is 0.70; max_tokens is 512. Server context capacity must cover the selected prompts. Labels in the preset describe your run rather than verifying the deployment automatically.",
+          "zh": "预设定义 model_id、display_name、quant、hardware_note、server、lengths、threshold、max_tokens、temperature 与可选 task_ids。阈值默认 0.70，max_tokens 默认 512；服务器容量须覆盖所选 prompt。预设标签用于描述实验，不会自动核实部署。"
+        }
+      },
+      {
+        "title": {
+          "en": "Further use",
+          "zh": "进一步使用"
+        },
+        "body": {
+          "en": "Run these commands from the repository root after installation. Replace paths for your own data.",
+          "zh": "安装后在仓库根目录运行以下命令；处理自己的数据时替换相应路径。"
+        },
+        "code": "cliffmap tasks list\ncliffmap report examples/deepseek-v4-flash_results.json --threshold 0.60 --markdown cliff_report.md\n# With your own running inference server:\ncliffmap probe --preset examples/deepseek-v4-flash.yaml --server http://localhost:8080 --lengths 8k,16k,32k -o results.json\ncliffmap report results.json"
+      }
+    ]
+  }
 }

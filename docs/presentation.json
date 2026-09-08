@@ -1,0 +1,82 @@
+{
+  "name": "cliffmap",
+  "tagline": "Find the context lengths worth testing more closely.",
+  "architecture": {
+    "title": "Inside cliffmap",
+    "nodes": [
+      {
+        "title": "Preset + task battery",
+        "detail": "cliffmap/config.py; tasks.py"
+      },
+      {
+        "title": "Prompt padding",
+        "detail": "cliffmap/context_padder.py"
+      },
+      {
+        "title": "Server + grading",
+        "detail": "cliffmap/probe.py"
+      },
+      {
+        "title": "Curves + report",
+        "detail": "cliffmap/metrics.py; report.py"
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "process": {
+    "title": "From input to a useful result",
+    "steps": [
+      {
+        "title": "Grade a response",
+        "detail": "Handwritten addition function"
+      },
+      {
+        "title": "Read example curve",
+        "detail": "Bundled illustrative JSON"
+      },
+      {
+        "title": "Detect threshold",
+        "detail": "Separate task-class reports"
+      }
+    ],
+    "result": "The addition response passes; fixture curves render with their configured 70% baseline threshold."
+  },
+  "integrations": {
+    "title": "Supported input and output routes",
+    "items": [
+      {
+        "title": "YAML presets",
+        "detail": "Model labels, tasks and lengths"
+      },
+      {
+        "title": "Chat completions",
+        "detail": "Configured inference server"
+      },
+      {
+        "title": "Task responses",
+        "detail": "Tool-call matching or Python grading"
+      },
+      {
+        "title": "JSON curves",
+        "detail": "Saved results and threshold re-evaluation"
+      },
+      {
+        "title": "Markdown / terminal",
+        "detail": "Rendered report"
+      }
+    ]
+  }
+}

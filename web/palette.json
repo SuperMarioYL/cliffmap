@@ -1,0 +1,38 @@
+{
+  "mode": "auto",
+  "id": "e6567d-e78b6a-f6acdb-e92ca02a0b64",
+  "identity": "https://github.com/supermarioyl/cliffmap",
+  "primary": "#e6567d",
+  "secondary": "#e78b6a",
+  "highlight": "#f6acdb",
+  "dark": {
+    "bg": "#0a070e",
+    "panel": "#131019",
+    "code": "#140d16",
+    "ink": "#fdeef8",
+    "muted": "#b29caf",
+    "line": "#3a1826",
+    "primary": "#e6567d",
+    "secondary": "#e78b6a",
+    "highlight": "#f6acdb",
+    "accent": "#e6567d",
+    "buttonStart": "#c74b6c",
+    "buttonEnd": "#a9654d",
+    "buttonText": "#ffffff"
+  },
+  "light": {
+    "bg": "#fef9fa",
+    "panel": "#fef7f9",
+    "code": "#fdf3f6",
+    "ink": "#271621",
+    "muted": "#725e73",
+    "line": "#f7cbd7",
+    "primary": "#be4768",
+    "secondary": "#a0604a",
+    "highlight": "#8e647f",
+    "accent": "#be4768",
+    "buttonStart": "#c74b6c",
+    "buttonEnd": "#a9654d",
+    "buttonText": "#ffffff"
+  }
+}

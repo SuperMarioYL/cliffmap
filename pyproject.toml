@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cliffmap"
 version = "0.1.0"
-description = "Per-CN-model context-cliff profiler: find where local DeepSeek/Qwen/GLM agentic coding breaks."
+description = "Probe coding tasks across padded context lengths and report the first sampled pass-rate drop below a configurable baseline threshold."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
